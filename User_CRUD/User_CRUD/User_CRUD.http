@@ -1,0 +1,6 @@
+@User_CRUD_HostAddress = http://localhost:5260
+
+GET {{User_CRUD_HostAddress}}/user/begin
+Accept: application/json
+
+###

@@ -1,0 +1,2 @@
+wwwroot\index.html
+C:\Users\Admin\Desktop\DIO\User_CRUD\User_CRUD\User_CRUD\User_CRUD\wwwroot\index.html
