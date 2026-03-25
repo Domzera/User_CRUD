@@ -1,6 +1,5 @@
 ﻿using User_CRUD.DTO;
 using User_CRUD.Interface;
-using User_CRUD.Models;
 
 namespace User_CRUD.Endpoints
 {
@@ -29,7 +28,7 @@ namespace User_CRUD.Endpoints
                 return await userRepository.Add(userDTO);
             });
             //Update
-            app.MapPut("/users/Update/{id}", (string id,User user, IUserRepository userRepository) =>
+            app.MapPut("/users/Update/{id}", (string id,UserDTO user, IUserRepository userRepository) =>
             {
                 Console.WriteLine($"Received update request for user with ID: {id}");
                 return userRepository.Update(id, user) ? Results.Ok() : Results.NotFound();

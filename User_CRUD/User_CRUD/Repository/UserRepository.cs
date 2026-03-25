@@ -1,4 +1,5 @@
-﻿using User_CRUD.Data;
+﻿using Microsoft.IdentityModel.Tokens;
+using User_CRUD.Data;
 using User_CRUD.DTO;
 using User_CRUD.Interface;
 using User_CRUD.Models;
@@ -40,7 +41,6 @@ namespace User_CRUD.Repository
 
             _context.Add(user);
             Save();
-            //return Results.Created($"/api/user/{userDTO.Username}", userDTO);
             return await Task.FromResult(Results.Ok(userDTO));
         }
 
@@ -62,14 +62,12 @@ namespace User_CRUD.Repository
 
         public async Task<User> GetById(string id)
         {
-            //return _context.Users.FindAsync(id);
             return await _context.Users.FindAsync(id);
         }
 
         public async Task<User> GetByName(string name)
         {
-            //return _context.Users.Where(u => u.UserName == name).FirstOrDefault();
-            return await _context.Users.FindAsync(name);
+            return  _context.Users.FirstOrDefault(u => u.UserName == name);
         }
 
         public bool Save()
@@ -78,21 +76,21 @@ namespace User_CRUD.Repository
             return saved > 0;
         }
 
-        public bool Update(string id, User useru)
+        public bool Update(string id, UserDTO useru)
         {
             _user = _context.Users.Find(id);
-            if(useru.FirstName != null || useru.FirstName != _user.FirstName) _user.FirstName = useru.FirstName;
-            if(useru.LastName != "" || useru.LastName != _user.LastName) _user.LastName = useru.LastName;
-            if(useru.Email != "" || useru.Email != _user.Email) _user.Email = useru.Email;
-            if(useru.PhoneNumber != "" || useru.PhoneNumber != _user.PhoneNumber) _user.PhoneNumber = useru.PhoneNumber;
-            if(useru.UserName != "" || useru.UserName != _user.UserName) _user.UserName = useru.UserName;
-            if(useru.Adress.PublicPlace != "" || useru.Adress.PublicPlace != _user.Adress.PublicPlace) _user.Adress.PublicPlace = useru.Adress.PublicPlace;
-            if(useru.Adress.Number != null || useru.Adress.Number != _user.Adress.Number) _user.Adress.Number = useru.Adress.Number;
-            if(useru.Adress.Neighborhood != "" || useru.Adress.Neighborhood != _user.Adress.Neighborhood) _user.Adress.Neighborhood = useru.Adress.Neighborhood;
-            if(useru.Adress.City != "" || useru.Adress.City != _user.Adress.City) _user.Adress.City = useru.Adress.City;
-            if(useru.Adress.State != "" || useru.Adress.State != _user.Adress.State) _user.Adress.State = useru.Adress.State;
-            if(useru.Adress.ZipCode != null || useru.Adress.ZipCode != _user.Adress.ZipCode) _user.Adress.ZipCode = useru.Adress.ZipCode;
-            if(useru.Adress.Country != "" || useru.Adress.Country != _user.Adress.Country) _user.Adress.Country = useru.Adress.Country;
+            if(!useru.FirstName.IsNullOrEmpty()) _user.FirstName = useru.FirstName;
+            if(!useru.LastName.IsNullOrEmpty()) _user.LastName = useru.LastName;
+            if(!useru.Email.IsNullOrEmpty()) _user.Email = useru.Email;
+            if(!useru.Phonenumber.IsNullOrEmpty()) _user.PhoneNumber = useru.Phonenumber;
+            if(!useru.Username.IsNullOrEmpty()) _user.UserName = useru.Username;
+            //if(useru.Adress.PublicPlace.IsNullOrEmpty()) _user.Adress.PublicPlace = useru.Adress.PublicPlace;
+            //if(useru.Adress.Number != 0) _user.Adress.Number = useru.Adress.Number;
+            //if(useru.Adress.Neighborhood.IsNullOrEmpty()) _user.Adress.Neighborhood = useru.Adress.Neighborhood;
+            //if(useru.Adress.City.IsNullOrEmpty()) _user.Adress.City = useru.Adress.City;
+            //if(useru.Adress.State.IsNullOrEmpty()) _user.Adress.State = useru.Adress.State;
+            //if(useru.Adress.ZipCode != 0) _user.Adress.ZipCode = useru.Adress.ZipCode;
+            //if(useru.Adress.Country.IsNullOrEmpty()) _user.Adress.Country = useru.Adress.Country;
 
 
             _context.Update(_user);
